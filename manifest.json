@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "manifestVersion": 4,
+  "manifestVersion": 5,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-17T00:00:00Z",
+  "updatedAt": "2026-12-22T00:00:00Z",
   "notes": "Bundled baseline. Message formats are modelled on common Ethiopian bank / mobile-money SMS and MUST be verified against real messages before release.",
   "templates": [
     {
@@ -445,7 +445,7 @@
     },
     {
       "id": "awash_en_auto",
-      "version": 1,
+      "version": 2,
       "provider": "awash",
       "providerName": "Awash Bank",
       "accountKind": "bank",
@@ -454,7 +454,7 @@
         "AwashBank",
         "Awash"
       ],
-      "match": "your account .{0,30}has been (?:debited|credited)",
+      "match": "\\baccount\\b[\\s\\S]{0,60}?\\b(?:has been|was|is)\\s+(?:debited|credited)\\s+(?:with\\s+|by\\s+)?(?:(?:ETB|Birr)\\s*-?[\\d.]|-?[\\d,.]+\\s*(?:ETB|Birr))",
       "type": "auto",
       "debitKeywords": [
         "debited"
@@ -465,12 +465,93 @@
       "currency": "ETB",
       "priority": 15,
       "fields": {
-        "amount": "(?:debited|credited)\\s+(?:with\\s+)?(?:ETB|Birr)\\s*([\\d,]+(?:\\.\\d+)?)",
-        "balance": "available balance:?\\s*(?:ETB|Birr)\\s*([\\d,]+(?:\\.\\d+)?)",
-        "account": "account\\s+([\\d*]{4,})",
-        "reference": "ref:?\\s*([A-Z0-9]{6,})"
+        "amount": "(?:debited|credited)\\s+(?:with\\s+|by\\s+)?(?:ETB\\s*|Birr\\s*)?-?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "balance": "\\bbal(?:ance)?\\.?\\s*(?:is\\s*)?:?\\s*(?:ETB|Birr)\\s*(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "account": "\\baccount\\s+(?:no\\.?\\s*)?[^\\w*]{0,2}([\\dx*]{4,})",
+        "counterparty": "\\d(?:\\s*ETB|\\s*Birr)?\\s+(?:to|from|by)\\s+(?!your\\b)(.{2,60}?)(?:\\s+on\\s+\\d|[.,](?:\\s|$)|$)",
+        "reference": "\\bref(?:erence)?\\.?\\s*(?:no\\.?|number)?\\s*:?\\s*(?:is\\s+)?([A-Z0-9]*\\d[A-Z0-9]{5,})"
       },
       "sample": "Dear Customer, your account 0132****001 has been debited ETB 450.00 on 2026-12-10. Available balance: ETB 9,550.00. Ref: AWB123456"
+    },
+    {
+      "id": "awash_en_amount_first",
+      "version": 1,
+      "provider": "awash",
+      "providerName": "Awash Bank",
+      "accountKind": "bank",
+      "language": "en",
+      "senders": [
+        "AwashBank",
+        "Awash"
+      ],
+      "match": "(?:ETB|Birr)\\s*-?[\\d,.]+\\s+(?:has been|was|is)\\s+(?:debited|credited|withdrawn|deposited|transferred)\\s+(?:to|from|into|in)\\s+your\\s+account",
+      "type": "auto",
+      "debitKeywords": [
+        "debited",
+        "withdrawn",
+        "from your account"
+      ],
+      "creditKeywords": [
+        "credited",
+        "deposited",
+        "to your account",
+        "into your account"
+      ],
+      "currency": "ETB",
+      "priority": 12,
+      "fields": {
+        "amount": "(?:ETB|Birr)\\s*-?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)\\s+(?:has been|was|is)\\s",
+        "balance": "\\bbal(?:ance)?\\.?\\s*(?:is\\s*)?:?\\s*(?:ETB|Birr)\\s*(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "account": "\\baccount\\s+(?:no\\.?\\s*)?[^\\w*]{0,2}([\\dx*]{4,})",
+        "counterparty": "\\d(?:\\s*ETB|\\s*Birr)?\\s+(?:to|from|by)\\s+(?!your\\b)(.{2,60}?)(?:\\s+on\\s+\\d|[.,](?:\\s|$)|$)",
+        "reference": "\\bref(?:erence)?\\.?\\s*(?:no\\.?|number)?\\s*:?\\s*(?:is\\s+)?([A-Z0-9]*\\d[A-Z0-9]{5,})"
+      },
+      "sample": "Dear Customer, ETB 300.00 has been deposited to your account 0132***400."
+    },
+    {
+      "id": "awash_en_sent",
+      "version": 1,
+      "provider": "awash",
+      "providerName": "Awash Bank",
+      "accountKind": "bank",
+      "language": "en",
+      "senders": [
+        "AwashBank",
+        "Awash"
+      ],
+      "match": "you have sent\\s+ETB\\s*[\\d,.]+\\s+to\\s*\\(",
+      "type": "debit",
+      "currency": "ETB",
+      "priority": 15,
+      "fields": {
+        "amount": "you have sent\\s+ETB\\s*(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "balance": "\\bbal(?:ance)?\\.?\\s*(?:is\\s*)?:?\\s*(?:ETB|Birr)\\s*(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "counterparty": "\\bto\\s*\\([^)]*\\)\\s*-\\s*(.{2,60}?)\\s+by\\s+Transaction",
+        "reference": "Transaction ID:?\\s*([A-Z0-9]{6,})"
+      },
+      "sample": "You have sent ETB 1,400 To (0134xxx500) - Hana Girma by Transaction ID: 260112221800001 charge- 1.00 VAT- 0.15 Date 2026-01-12 22:18:07 . Your Available Balance is ETB 2,100.00"
+    },
+    {
+      "id": "awash_en_received",
+      "version": 1,
+      "provider": "awash",
+      "providerName": "Awash Bank",
+      "accountKind": "bank",
+      "language": "en",
+      "senders": [
+        "AwashBank",
+        "Awash"
+      ],
+      "match": "you have received\\s+(?:ETB\\s*)?[\\d,.]+\\s+(?:ETB\\s+|Birr\\s+)?from\\s+Awash Bank",
+      "type": "credit",
+      "currency": "ETB",
+      "priority": 15,
+      "fields": {
+        "amount": "you have received\\s+(?:ETB\\s*)?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "balance": "\\bbal(?:ance)?\\.?\\s*(?:is\\s*)?:?\\s*(?:ETB|Birr)\\s*(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "counterparty": "from\\s+Awash Bank\\s*-\\s*([^.\\n]{2,60})"
+      },
+      "sample": "Dear Abebe, you have received 50.00 from Awash Bank-Hana Girma.Thank You!"
     },
     {
       "id": "boa_en_auto",
@@ -643,37 +724,288 @@
       "sample": "Dear Abebe, you have paid 460.00 Birr to 50045 - London Cafe on 15/12/26 at 12:39 PM. Transaction number ULF600AAA3. Transaction Fee 0.00 Birr.Your  M-PESA balance is 643.90 Birr. Get your receipt here: https://m-pesabusiness.safaricom.et/receipt/ULF600AAA3 Get extra 20MB  when you buy 100MB daily bundle via M-PESA for 5 birr. To buy click https://bit.ly/M-PESA-SAFARICOM-ETHIOPIA"
     },
     {
-      "id": "generic_en_auto",
+      "id": "dashen_en_amount_first",
       "version": 1,
+      "provider": "dashen",
+      "providerName": "Dashen Bank",
+      "accountKind": "bank",
+      "language": "en",
+      "senders": [
+        "DashenBank",
+        "Dashen"
+      ],
+      "match": "(?:ETB|Birr)\\s*-?[\\d,.]+\\s+(?:has been|was|is)\\s+(?:debited|credited|withdrawn|deposited|transferred)\\s+(?:to|from|into|in)\\s+your\\s+account",
+      "type": "auto",
+      "debitKeywords": [
+        "debited",
+        "withdrawn",
+        "from your account"
+      ],
+      "creditKeywords": [
+        "credited",
+        "deposited",
+        "to your account",
+        "into your account"
+      ],
+      "currency": "ETB",
+      "priority": 12,
+      "fields": {
+        "amount": "(?:ETB|Birr)\\s*-?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)\\s+(?:has been|was|is)\\s",
+        "balance": "\\bbal(?:ance)?\\.?\\s*(?:is\\s*)?:?\\s*(?:ETB|Birr)\\s*(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "account": "\\baccount\\s+(?:no\\.?\\s*)?[^\\w*]{0,2}([\\dx*]{4,})",
+        "counterparty": "\\d(?:\\s*ETB|\\s*Birr)?\\s+(?:to|from|by)\\s+(?!your\\b)(.{2,60}?)(?:\\s+on\\s+\\d|[.,](?:\\s|$)|$)",
+        "reference": "\\bref(?:erence)?\\.?\\s*(?:no\\.?|number)?\\s*:?\\s*(?:is\\s+)?([A-Z0-9]*\\d[A-Z0-9]{5,})"
+      },
+      "sample": "ETB 8,000.00 has been credited to your account 50***12 from Hana Girma on 20-10-2026."
+    },
+    {
+      "id": "dashen_en_compact",
+      "version": 1,
+      "provider": "dashen",
+      "providerName": "Dashen Bank",
+      "accountKind": "bank",
+      "language": "en",
+      "senders": [
+        "DashenBank",
+        "Dashen"
+      ],
+      "match": "\\bAcc\\s+[\\d*]{4,}\\s+Amt\\s+[\\d,.]+\\s+Birr\\s+(?:Cr|Dr)\\b",
+      "type": "auto",
+      "debitKeywords": [
+        "birr dr"
+      ],
+      "creditKeywords": [
+        "birr cr"
+      ],
+      "currency": "ETB",
+      "priority": 15,
+      "fields": {
+        "amount": "\\bAmt\\s+(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "balance": "\\bbal(?:ance)?\\.?\\s*(?:is\\s*)?:?\\s*(?:ETB|Birr)\\s*(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "account": "\\bAcc\\s+([\\d*]{4,})"
+      },
+      "sample": "Acc 01*****1234 Amt 2,500.00 Birr Cr on 12-Dec-2026. Bal: ETB 9,000.00"
+    },
+    {
+      "id": "hibret_en_credit",
+      "version": 1,
+      "provider": "hibret",
+      "providerName": "Hibret Bank",
+      "accountKind": "bank",
+      "language": "en",
+      "senders": [
+        "HibretBank",
+        "Hibret"
+      ],
+      "match": "informed that\\s+ETB\\s*-?[\\d,.]+\\s+.{2,80}?\\s+is made to your account",
+      "type": "credit",
+      "currency": "ETB",
+      "priority": 15,
+      "transferKeywords": [
+        "telebirr",
+        "tele-birr",
+        "m-pesa",
+        "mpesa",
+        "cbe birr"
+      ],
+      "fields": {
+        "amount": "informed that\\s+ETB\\s*-?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "balance": "Available Balance\\s*:\\s*(?:ETB\\s*)?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "account": "your account\\s+([\\d*]{4,})",
+        "counterparty": "your account\\s+[\\d*]+\\s+from\\s+(.{2,60}?)\\s*,\\s*Remarks"
+      },
+      "sample": "Dear customer, Please be informed that ETB 300 Mobile Funds Transfer is made to your account 474041*******013 from Hana Girma ,Remarks - lunch . Available Balance : 6746.14 Current Balance : 6746.14  .For further queries please call 995. United, We Prosper!"
+    },
+    {
+      "id": "hibret_en_debit",
+      "version": 1,
+      "provider": "hibret",
+      "providerName": "Hibret Bank",
+      "accountKind": "bank",
+      "language": "en",
+      "senders": [
+        "HibretBank",
+        "Hibret"
+      ],
+      "match": "informed that\\s+ETB\\s*-?[\\d,.]+\\s+.{2,80}?\\s+is made from your account",
+      "type": "debit",
+      "currency": "ETB",
+      "priority": 15,
+      "transferKeywords": [
+        "telebirr",
+        "tele-birr",
+        "m-pesa",
+        "mpesa",
+        "cbe birr"
+      ],
+      "fields": {
+        "amount": "informed that\\s+ETB\\s*-?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "balance": "Available Balance\\s*:\\s*(?:ETB\\s*)?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "account": "your account\\s+([\\d*]{4,})",
+        "counterparty": "informed that\\s+ETB\\s*-?[\\d,.]+\\s+(?:Outgoing\\s+)?(.{2,60}?)\\s+is made from"
+      },
+      "sample": "Dear customer, Please be informed that ETB -10027.6 Outgoing Instant Payment To Other Bank - (Ips) is made from your account 474041*******013  . Available Balance : 15458.92"
+    },
+    {
+      "id": "zemen_en_ac",
+      "version": 1,
+      "provider": "zemen",
+      "providerName": "Zemen Bank",
+      "accountKind": "bank",
+      "language": "en",
+      "senders": [
+        "ZemenBank",
+        "Zemen"
+      ],
+      "match": "Birr\\s*[\\d,.]+\\s+[\\s\\S]{2,120}?\\b(?:from|to)\\s+A/c\\s+No",
+      "type": "auto",
+      "debitKeywords": [
+        "from a/c no"
+      ],
+      "creditKeywords": [
+        "to a/c no"
+      ],
+      "currency": "ETB",
+      "priority": 15,
+      "fields": {
+        "amount": "Birr\\s*(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "balance": "\\bbal(?:ance)?\\.?\\s*(?:is\\s*)?:?\\s*(?:ETB|Birr)\\s*(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "account": "A/c\\s+No\\.?\\s*([\\dx*]{4,})",
+        "counterparty": "Birr\\s*[\\d,.]+\\s+(.{2,60}?)\\s+(?:has been|was|is)\\s",
+        "reference": "\\brt/([A-Z0-9]{6,})"
+      },
+      "sample": "Birr 2,000.00 ATM cash withdrawal has been made from A/c No. 1031xxxxxx2018 on 12-Dec-2026 . The A/c Available Bal. is Birr 5,400.25 https://share.zemenbank.com/rt/ETTB26346000001/pdf"
+    },
+    {
+      "id": "wegagen_en_transfer",
+      "version": 1,
+      "provider": "wegagen",
+      "providerName": "Wegagen Bank",
+      "accountKind": "bank",
+      "language": "en",
+      "senders": [
+        "WegagenBank",
+        "Wegagen"
+      ],
+      "match": "Amount\\s+ETB\\s*-\\s*[\\d,.]+\\s+is\\s+Transferred\\s+From",
+      "type": "debit",
+      "currency": "ETB",
+      "priority": 15,
+      "fields": {
+        "amount": "Amount\\s+ETB\\s*-\\s*(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "account": "Transferred\\s+From\\s*:?\\s*.{2,60}?\\s([\\d*]{5,})\\s+To\\b",
+        "counterparty": "[\\d*]{5,}\\s+To\\s+[- ]*\\(?(.{2,60}?)\\)?\\s*,\\s*with transaction",
+        "reference": "transaction ID:?\\s*([A-Z0-9]{6,})"
+      },
+      "sample": "Amount ETB-2000 is Transferred From : Abebe Kebede 1*****4321 To --- (2519*****678), with transaction ID: 150TBAW26262001 on date Sat Sep 19 2026. For more information, click here: https://transinfo.wegagenbanksc.com.et:8183/?id=150TBAW26262001ABCDEFGHI - Wegagen Bank."
+    },
+    {
+      "id": "coopay_en_sent",
+      "version": 1,
+      "provider": "coopay",
+      "providerName": "COOPay-Ebirr",
+      "accountKind": "mobile_money",
+      "language": "en",
+      "senders": [
+        "COOPay",
+        "COOPayEBIRR",
+        "EBIRR-COOPay"
+      ],
+      "match": "\\bId:\\s*[0-9A-Z]+,\\s*You\\s+sent\\s+ETB",
+      "type": "debit",
+      "currency": "ETB",
+      "priority": 15,
+      "fields": {
+        "amount": "You\\s+sent\\s+ETB\\s*(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "balance": "\\bbal(?:ance)?\\.?\\s*(?:is\\s*)?:?\\s*(?:ETB|Birr)\\s*(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "counterparty": "\\bto\\s+(.{2,60}?)\\s*\\(",
+        "reference": "\\bId:\\s*([0-9A-Z]{6,})"
+      },
+      "sample": "[-EBIRR-COOPay-] Id: 1234567890, You sent ETB250.00, Charges: ETB1.00 with VAT: ETB0.15 to Hana Girma (251911***000) at 12/12/26 10:15:30, Your Balance is ETB748.85"
+    },
+    {
+      "id": "coopay_en_received",
+      "version": 1,
+      "provider": "coopay",
+      "providerName": "COOPay-Ebirr",
+      "accountKind": "mobile_money",
+      "language": "en",
+      "senders": [
+        "COOPay",
+        "COOPayEBIRR",
+        "EBIRR-COOPay"
+      ],
+      "match": "Confirmed\\.\\s*ETB\\s*[\\d,.]+\\s+Received\\s+from",
+      "type": "credit",
+      "currency": "ETB",
+      "priority": 15,
+      "fields": {
+        "amount": "Confirmed\\.\\s*ETB\\s*(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "balance": "\\bbal(?:ance)?\\.?\\s*(?:is\\s*)?:?\\s*(?:ETB|Birr)\\s*(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "counterparty": "Received\\s+from\\s+(.{2,60}?)\\s*\\(",
+        "reference": "\\bRef:\\s*([0-9A-Z]{6,})"
+      },
+      "sample": "Ref: 1234567891 Confirmed. ETB500.00 Received from Hana Girma (251911***000), Date: 12/12/26 11:20:00, your new A/C balance is ETB1,248.85"
+    },
+    {
+      "id": "bunna_en_deposit",
+      "version": 1,
+      "provider": "bunna",
+      "providerName": "Bunna Bank",
+      "accountKind": "bank",
+      "language": "en",
+      "senders": [
+        "BunnaBank",
+        "Bunna"
+      ],
+      "match": "deposit of\\s*[\\d,.]+\\s*ETB[\\s\\S]{0,120}?\\bBY\\s+.{2,70}?\\s+on\\s+\\d",
+      "type": "credit",
+      "currency": "ETB",
+      "priority": 15,
+      "fields": {
+        "amount": "deposit of\\s*(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)\\s*ETB",
+        "balance": "\\bbal(?:ance)?\\.?\\s*(?:is\\s*)?:?\\s*(?:ETB|Birr)\\s*(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "account": "\\baccount\\s+(?:no\\.?\\s*)?[^\\w*]{0,2}([\\dx*]{4,})",
+        "counterparty": "\\bBY\\s+(?:FROM\\s+)?(.{2,60}?)\\s+on\\b"
+      },
+      "sample": "Dear Customer, a deposit of 1,200.00 ETB has been made to your account 1012****345 BY FROM Hana Girma on 12-Dec-2026."
+    },
+    {
+      "id": "generic_en_auto",
+      "version": 2,
       "provider": "generic",
       "providerName": "Other bank",
       "accountKind": "bank",
       "language": "en",
       "senders": [],
-      "match": "(?:debited|credited|withdrawn|deposited|received|sent|paid|transferred)",
+      "match": "(?:\\byou\\s+have\\s+(?:successfully\\s+)?(?:transferred|paid|sent|received)|\\baccount\\b[\\s\\S]{0,60}?\\b(?:has\\s+been|was|is)\\s+(?:debited|credited)|\\bhas\\s+(?:successfully\\s+)?transferred(?=[\\s\\S]{0,60}?\\bto\\s+your\\s+account))\\s+(?:(?:with|by|for|an?|the|amount|sum|total|of)\\s+){0,5}(?:(?:ETB|Birr|Br\\.?)\\s*-?[\\d.]|-?[\\d,.]+\\s*(?:ETB|Birr|Br)\\b)",
       "type": "auto",
       "debitKeywords": [
-        "debited",
-        "withdrawn",
-        "sent",
-        "paid",
-        "transferred",
-        "purchase"
+        "you have transferred",
+        "you have successfully transferred",
+        "you have paid",
+        "you have successfully paid",
+        "you have sent",
+        "you have successfully sent",
+        "debited"
       ],
       "creditKeywords": [
+        "you have received",
+        "you have successfully received",
         "credited",
-        "deposited",
-        "received",
-        "refund"
+        "to your account"
       ],
       "currency": "ETB",
       "priority": 0,
-      "enabledByDefault": false,
+      "enabledByDefault": true,
       "fields": {
-        "amount": "(?:ETB|Birr|Br\\.?|USD)\\s*([\\d,]+(?:\\.\\d+)?)",
-        "balance": "balance[^0-9]{0,25}?([\\d,]+(?:\\.\\d+)?)"
+        "amount": "(?:\\byou\\s+have\\s+(?:successfully\\s+)?(?:transferred|paid|sent|received)|\\baccount\\b[\\s\\S]{0,60}?\\b(?:has\\s+been|was|is)\\s+(?:debited|credited)|\\bhas\\s+(?:successfully\\s+)?transferred(?=[\\s\\S]{0,60}?\\bto\\s+your\\s+account))\\s+(?:(?:with|by|for|an?|the|amount|sum|total|of)\\s+){0,5}(?:(?:ETB|Birr|Br\\.?)\\s*)?-?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "balance": "\\bbal(?:ance)?\\.?\\s*(?:is\\s*)?:?\\s*(?:ETB|Birr|Br\\.?)\\s*(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "account": "(?:(?<=\\byour\\s+)account|\\baccount(?=[^.]{0,40}?\\b(?:has\\s+been|was|is)\\s+(?:debited|credited)))\\s+(?:no\\.?\\s*|number\\s*)?[^\\w*]{0,2}([\\dx*]{4,})",
+        "counterparty": "((?<=\\d(?:\\s*ETB|\\s*Birr|\\s*Br)?\\s+(?:to|from|by|for)\\s+)(?!your\\b).{2,60}?(?=\\s+on\\s+\\d|\\s+at\\s+\\d|\\s+with\\s+ref|\\s*\\(|[.,](?:\\s|$)|$)|(?<=^|[,.!:]\\s*)[^,.!:\\n]{2,60}?(?=\\s+has\\s+(?:successfully\\s+)?transferred))",
+        "reference": "(?:\\bref(?:erence)?\\.?\\s*(?:no\\.?|number|id)?|\\btransaction\\s*(?:no\\.?|number|id)|\\b[fr]t/)\\s*:?\\s*(?:is\\s+)?([A-Z0-9]*\\d[A-Z0-9]{5,})"
       },
-      "sample": "Your account has been debited ETB 75.00. Balance ETB 925.00"
+      "sample": "Dear Customer, your account 1012****345 was debited with ETB 75.00 for Card Fee on 12-Dec-2026. Your current balance is ETB 925.00. Ref: TXN26346001"
     }
   ]
 }
