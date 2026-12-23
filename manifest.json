@@ -1,20 +1,19 @@
 {
   "schemaVersion": 1,
-  "manifestVersion": 6,
+  "manifestVersion": 7,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-22T00:00:00Z",
+  "updatedAt": "2026-12-23T00:00:00Z",
   "notes": "Bundled baseline. Message formats are modelled on common Ethiopian bank / mobile-money SMS and MUST be verified against real messages before release.",
   "templates": [
     {
       "id": "cbe_en_debit",
-      "version": 1,
+      "version": 2,
       "provider": "cbe",
       "providerName": "CBE",
       "accountKind": "bank",
       "language": "en",
       "senders": [
-        "CBE",
-        "CBEBirr"
+        "CBE"
       ],
       "match": "has been debited with",
       "type": "debit",
@@ -36,14 +35,13 @@
     },
     {
       "id": "cbe_en_credit",
-      "version": 1,
+      "version": 2,
       "provider": "cbe",
       "providerName": "CBE",
       "accountKind": "bank",
       "language": "en",
       "senders": [
-        "CBE",
-        "CBEBirr"
+        "CBE"
       ],
       "match": "has been credited with",
       "type": "credit",
@@ -63,14 +61,13 @@
       "sample": "Dear Abebe your Account 1*****6789 has been Credited with ETB 15,000.00 from Ethio Engineering PLC, on 01/12/2026 at 09:00:00 with Ref No FT26335WXYZ Your Current Balance is ETB 38,480.75. Thank you for Banking with CBE!"
     },
     {
-      "version": 1,
+      "version": 2,
       "provider": "cbe",
       "providerName": "CBE",
       "accountKind": "bank",
       "language": "en",
       "senders": [
-        "CBE",
-        "CBEBirr"
+        "CBE"
       ],
       "currency": "ETB",
       "priority": 22,
@@ -92,14 +89,13 @@
       "sample": "Dear  Abebe Kebede You have successfully transferred ETB400.00 from account 1********6789 to account 1********0485 (Selam Tesfaye Girma). Service charge of ETB 0.50 and VAT(15%) of ETB0.08 and Disaster Recovery(5%) of 0.03 with total of ETB400.61 .Your current balance is ETB2,642.84. Thanks for Banking with CBE. https://mbreciept.cbe.com.et/v2-AbCdEfGh1234  for feedback: https://forms.gle/example"
     },
     {
-      "version": 1,
+      "version": 2,
       "provider": "cbe",
       "providerName": "CBE",
       "accountKind": "bank",
       "language": "en",
       "senders": [
-        "CBE",
-        "CBEBirr"
+        "CBE"
       ],
       "currency": "ETB",
       "priority": 22,
@@ -120,14 +116,13 @@
       "sample": "Dear Abebe Kebede You have received ETB 30.00 from account 1********6424 (Hana Girma Alemu) to your account 1********6789. Your current balance is ETB4,366.67. Thanks for Banking with CBE. https://mbreciept.cbe.com.et/v2-IjKlMnOp5678  for feedback: https://forms.gle/example"
     },
     {
-      "version": 1,
+      "version": 2,
       "provider": "cbe",
       "providerName": "CBE",
       "accountKind": "bank",
       "language": "en",
       "senders": [
-        "CBE",
-        "CBEBirr"
+        "CBE"
       ],
       "currency": "ETB",
       "priority": 22,
@@ -149,14 +144,13 @@
     },
     {
       "id": "cbe_en_transferred_to",
-      "version": 1,
+      "version": 2,
       "provider": "cbe",
       "providerName": "CBE",
       "accountKind": "bank",
       "language": "en",
       "senders": [
-        "CBE",
-        "CBEBirr"
+        "CBE"
       ],
       "match": "you have transferr?ed\\s+(?:ETB|Birr)\\s*[\\d,.]+\\s+to\\s[\\s\\S]{2,120}?\\bfrom your account",
       "type": "debit",
@@ -180,14 +174,13 @@
     },
     {
       "id": "cbe_en_for",
-      "version": 1,
+      "version": 2,
       "provider": "cbe",
       "providerName": "CBE",
       "accountKind": "bank",
       "language": "en",
       "senders": [
-        "CBE",
-        "CBEBirr"
+        "CBE"
       ],
       "match": "your account\\s+[\\dx*]{4,}\\s+has been (?:debited for|credited by)\\s.{2,60}?\\s(?:with\\s+)?ETB\\s*[\\d.]",
       "type": "auto",
@@ -252,6 +245,75 @@
         "reference": "ማጣቀሻ\\s*:?\\s*([A-Z0-9]{6,})"
       },
       "sample": "ውድ ደንበኛ፣ ወደ ሂሳብ ቁጥርዎ 1*****6789 ብር 15,000.00 ገቢ ተደርጓል። ቀሪ ሂሳብዎ ብር 38,480.75 ነው። ማጣቀሻ FT26335WXYZ"
+    },
+    {
+      "id": "cbebirr_en_to_bank",
+      "version": 1,
+      "provider": "cbebirr",
+      "providerName": "CBE Birr",
+      "accountKind": "mobile_money",
+      "language": "en",
+      "senders": [
+        "CBEBirr"
+      ],
+      "match": "you have made\\s+[\\d,]+(?:\\.\\d+)?\\s*Br\\.?\\s*transfer\\s+to",
+      "type": "debit",
+      "currency": "ETB",
+      "priority": 20,
+      "transferKeywords": [
+        "account number"
+      ],
+      "fields": {
+        "amount": "you have made\\s+([\\d,]+(?:\\.\\d+)?)\\s*Br\\b",
+        "balance": "account balance is\\s+([\\d,]+(?:\\.\\d+)?)\\s*Br\\b",
+        "counterparty": "\\bAccount Number\\s+[\\dxX*]+\\s*-\\s*(.{2,60}?)\\s+on\\s+\\d{1,2}/\\d{1,2}/",
+        "reference": "\\bTxn ID\\s*:?\\s*([A-Z0-9]{6,})"
+      },
+      "sample": "Dear Abebe, you have made 2,050.00Br. transfer to Bank of Abyssinia by Account Number 100000000 - Hana Girma Alemu on 17/12/26 20:01 with Txn ID DLH00AAA1AA. You have paid 2.05Br. for 5% Disaster Risk Response Fund & 15% Tax and Services Charge 10.25Br.. Your CBE Birr account balance is 11.16Br.. Thank you!"
+    },
+    {
+      "id": "cbebirr_en_sent",
+      "version": 1,
+      "provider": "cbebirr",
+      "providerName": "CBE Birr",
+      "accountKind": "mobile_money",
+      "language": "en",
+      "senders": [
+        "CBEBirr"
+      ],
+      "match": "you have sent\\s+[\\d,]+(?:\\.\\d+)?\\s*Br\\.?\\s+to\\b",
+      "type": "debit",
+      "currency": "ETB",
+      "priority": 20,
+      "fields": {
+        "amount": "you have sent\\s+([\\d,]+(?:\\.\\d+)?)\\s*Br\\b",
+        "balance": "account balance is\\s+([\\d,]+(?:\\.\\d+)?)\\s*Br\\b",
+        "counterparty": "\\bto\\s+(.{2,60}?)\\s+on\\s+\\d{1,2}/\\d{1,2}/",
+        "reference": "\\bTxn ID\\s*:?\\s*([A-Z0-9]{6,})"
+      },
+      "sample": "Dear Abebe, you have sent 3,000.00Br. to HANA GIRMA on 05/12/26 17:53,Txn ID DL500AAA2BB. Your CBE Birr account balance is 140.07Br.Thank you! For invoice https://cbepay1.cbe.com.et/aureceipt?TID=DL500AAA2BB&PH=251900000000 For your feedback please click the link https://example.com/f"
+    },
+    {
+      "id": "cbebirr_en_received",
+      "version": 1,
+      "provider": "cbebirr",
+      "providerName": "CBE Birr",
+      "accountKind": "mobile_money",
+      "language": "en",
+      "senders": [
+        "CBEBirr"
+      ],
+      "match": "you (?:have )?received\\s+[\\d,]+(?:\\.\\d+)?\\s*Br\\.?\\s+from\\b",
+      "type": "credit",
+      "currency": "ETB",
+      "priority": 20,
+      "fields": {
+        "amount": "received\\s+([\\d,]+(?:\\.\\d+)?)\\s*Br\\b",
+        "balance": "account balance is\\s+([\\d,]+(?:\\.\\d+)?)\\s*Br\\b",
+        "counterparty": "\\bfrom\\s+(?:\\+?[\\d*]{6,}\\s*-\\s*)?(.{2,60}?)\\s+on\\s+\\d{1,2}/\\d{1,2}/",
+        "reference": "\\bTxn ID\\s*:?\\s*([A-Z0-9]{6,})"
+      },
+      "sample": "Dear Abebe, you received 100.00Br. from 0900000000 - Hana Girma Alemu on 23/12/26 14:01,Txn ID DLN00AAA3CC.Your CBE Birr account balance is 111.16Br. Thank you! For invoice https://cbepay1.cbe.com.et/aureceipt?TID=DLN00AAA3CC&PH=251900000000"
     },
     {
       "id": "telebirr_en_sent",
