@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "manifestVersion": 7,
+  "manifestVersion": 8,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-23T00:00:00Z",
+  "updatedAt": "2026-12-24T00:00:00Z",
   "notes": "Bundled baseline. Message formats are modelled on common Ethiopian bank / mobile-money SMS and MUST be verified against real messages before release.",
   "templates": [
     {
@@ -1293,6 +1293,205 @@
         "account": "\\baccount\\s+([\\dx*]{4,})"
       },
       "sample": "Dear Customer, Account transfer was made from account 101********2345 by ETB400.00 to other bank account on 12-12-2026. The total debit including service charge and 15% VAT amounts to ETB 405.75 . Your current balance is 3,594.25. Abay Bank S.C."
+    },
+    {
+      "id": "awash_en_alert",
+      "version": 1,
+      "provider": "awash",
+      "providerName": "Awash Bank",
+      "accountKind": "bank",
+      "language": "en",
+      "senders": [
+        "AwashBank",
+        "Awash"
+      ],
+      "match": "\\baccount\\s+[\\d*]{4,}\\s+has been\\s+(?:debited|credited)\\s+with\\s+ETB\\s*-?[\\d.](?=[\\s\\S]*?(?:\\bcall\\s+8980\\b|\\bYour balance now is\\b))",
+      "type": "auto",
+      "debitKeywords": [
+        "debited"
+      ],
+      "creditKeywords": [
+        "credited"
+      ],
+      "currency": "ETB",
+      "priority": 30,
+      "fields": {
+        "amount": "(?:debited|credited)\\s+with\\s+ETB\\s*-?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "balance": "\\bbal(?:ance)?\\.?\\s*(?:now\\s+)?(?:is\\s+)?(?:now\\s+)?:?\\s*(?=ETB|Birr|Br|[\\d,]+\\.\\d)(?:ETB\\s*|Birr\\s*|Br\\.?\\s*)?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "account": "\\baccount\\s+([\\d*]{4,})",
+        "counterparty": "\\d\\s+by\\s+(?:[A-Z]{2}\\s+(?=\\d{6}))?[\\d ]*([^\\d\\s].{1,59}?)\\.\\s+Your balance"
+      },
+      "sample": "Dear Customer, your Account 013200******00 has been Credited with ETB 1200.00 on 2026-12-10 15:38:56 by BB 000000000001 230001 01320000000500 Bonus. Your balance now is ETB 1210.00. For any complaint or enquiry, please call 8980. Thank You. Awash Bank."
+    },
+    {
+      "id": "dashen_en_alert",
+      "version": 1,
+      "provider": "dashen",
+      "providerName": "Dashen Bank",
+      "accountKind": "bank",
+      "language": "en",
+      "senders": [
+        "DashenBank",
+        "Dashen"
+      ],
+      "match": "\\baccount\\s+['‘’][\\d*]{4,}['‘’]\\s+(?:is|was|has been)\\s+(?:debited|credited)\\s+with\\s+ETB\\s*-?[\\d.]",
+      "type": "auto",
+      "debitKeywords": [
+        "debited"
+      ],
+      "creditKeywords": [
+        "credited"
+      ],
+      "currency": "ETB",
+      "priority": 30,
+      "fields": {
+        "amount": "(?:debited|credited)\\s+with\\s+ETB\\s*-?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "balance": "\\bbal(?:ance)?\\.?\\s*(?:now\\s+)?(?:is\\s+)?(?:now\\s+)?:?\\s*(?=ETB|Birr|Br|[\\d,]+\\.\\d)(?:ETB\\s*|Birr\\s*|Br\\.?\\s*)?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "account": "\\baccount\\s+['‘’]([\\d*]{4,})",
+        "counterparty": "\\d(?:\\s*ETB|\\s*Birr)?\\s+(?:to|from|by)\\s+(?!your\\b)(.{2,60}?)(?:\\s+on\\s+\\d|[.,](?:\\s|$)|$)"
+      },
+      "sample": "Dear Customer, your account '5000********1' is credited with ETB 600.00 on 11/12/2026. Your current balance is ETB 8,000.50.\nDashen Bank - Always one step ahead!"
+    },
+    {
+      "id": "nib_en_alert",
+      "version": 1,
+      "provider": "nib",
+      "providerName": "Nib Bank",
+      "accountKind": "bank",
+      "language": "en",
+      "senders": [
+        "NibBank",
+        "NIB"
+      ],
+      "match": "\\baccount\\s+[\\d*]{4,}\\s+has been\\s+(?:debited|credited)\\s+with\\s+ETB\\s*-?[\\d.](?=[\\s\\S]*?(?:\\bcall\\s+9698\\b|\\bbanking with NIB\\b))",
+      "type": "auto",
+      "debitKeywords": [
+        "debited"
+      ],
+      "creditKeywords": [
+        "credited"
+      ],
+      "currency": "ETB",
+      "priority": 30,
+      "fields": {
+        "amount": "(?:debited|credited)\\s+with\\s+ETB\\s*-?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "balance": "\\bbal(?:ance)?\\.?\\s*(?:now\\s+)?(?:is\\s+)?(?:now\\s+)?:?\\s*(?=ETB|Birr|Br|[\\d,]+\\.\\d)(?:ETB\\s*|Birr\\s*|Br\\.?\\s*)?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "account": "\\baccount\\s+([\\d*]{4,})",
+        "counterparty": "\\d\\s+By\\s+(.{2,60}?)\\s+Ref\\b",
+        "reference": "\\bRef:?\\s*([A-Z0-9]{6,})"
+      },
+      "sample": "Dear Customer your Account ****1234 has been Credited with ETB  100.00 On 06 DEC 2026 By HANA GIRMA Ref: TT26340AAAAA. Your Current Balance is ETB 1,100.00. For further Info call 9698. Join Our Telegram channel https://example.com/t. Thank you for Banking with NIB!"
+    },
+    {
+      "id": "siinqee_en_alert",
+      "version": 1,
+      "provider": "siinqee",
+      "providerName": "Siinqee Bank",
+      "accountKind": "bank",
+      "language": "en",
+      "senders": [
+        "SiinqeeBank",
+        "Siinqee"
+      ],
+      "match": "\\baccount\\s+[\\d*]{4,}\\s+has been\\s+(?:debited|credited)\\s+with\\s+ETB\\s*-?[\\d.](?=[\\s\\S]*?(?:\\bbanking with SIINQEE\\b|\\bRef:\\s*A\\d{12,}\\s))",
+      "type": "auto",
+      "debitKeywords": [
+        "debited"
+      ],
+      "creditKeywords": [
+        "credited"
+      ],
+      "currency": "ETB",
+      "priority": 30,
+      "fields": {
+        "amount": "(?:debited|credited)\\s+with\\s+ETB\\s*-?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "balance": "\\bbal(?:ance)?\\.?\\s*(?:now\\s+)?(?:is\\s+)?(?:now\\s+)?:?\\s*(?=ETB|Birr|Br|[\\d,]+\\.\\d)(?:ETB\\s*|Birr\\s*|Br\\.?\\s*)?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "account": "\\baccount\\s+([\\d*]{4,})",
+        "counterparty": "\\d\\s+by\\s+(.{2,60}?)\\.\\s+Your current",
+        "reference": "\\bRef:?\\s*([A-Z0-9]{6,})"
+      },
+      "sample": "Dear Customer, Your account ******1000123 has been credited with ETB 200.00 Ref: A632600000000001 on 2026-12-12 15:05:09.0 15:03:41 by Cash Deposit by self. Your current balance is ETB 1,200.00. Thank you for banking with SIINQEE BANK. \nEMPOWERED TOGETHER!"
+    },
+    {
+      "id": "enat_en_alert",
+      "version": 1,
+      "provider": "enat",
+      "providerName": "Enat Bank",
+      "accountKind": "bank",
+      "language": "en",
+      "senders": [
+        "EnatBank",
+        "Enat"
+      ],
+      "match": "\\baccount\\s+[\\dx*]{4,}\\s+has been\\s+(?:debited|credited)\\s+with\\s+[\\d,.]+\\s*ETB(?=[\\s\\S]*?\\bEnde Enat\\b)",
+      "type": "auto",
+      "debitKeywords": [
+        "debited"
+      ],
+      "creditKeywords": [
+        "credited"
+      ],
+      "currency": "ETB",
+      "priority": 30,
+      "fields": {
+        "amount": "(?:debited|credited)\\s+with\\s+(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "balance": "\\bbal(?:ance)?\\.?\\s*(?:now\\s+)?(?:is\\s+)?(?:now\\s+)?:?\\s*(?=ETB|Birr|Br|[\\d,]+\\.\\d)(?:ETB\\s*|Birr\\s*|Br\\.?\\s*)?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "account": "\\baccount\\s+([\\dx*]{4,})"
+      },
+      "sample": "Dear Customer, Your account 0201******00001234 has been credited with 2,499.90 ETB. Your current balance is 2,534.02 ETB. 2026-12-11  15:13:57  Man Ende Enat!"
+    },
+    {
+      "id": "enat_en_transferred",
+      "version": 1,
+      "provider": "enat",
+      "providerName": "Enat Bank",
+      "accountKind": "bank",
+      "language": "en",
+      "senders": [
+        "EnatBank",
+        "Enat"
+      ],
+      "match": "you have transferred\\s+[\\d,.]+\\s*ETB\\s+from your account\\s+[\\dx*]{4,}\\s+to\\s(?=[\\s\\S]*?\\b(?:through|with)\\s+ENAT\\b)",
+      "type": "debit",
+      "currency": "ETB",
+      "priority": 30,
+      "transferKeywords": [
+        "telebirr",
+        "tele-birr",
+        "m-pesa",
+        "mpesa",
+        "cbe birr"
+      ],
+      "fields": {
+        "amount": "you have transferred\\s+(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "balance": "\\bbal(?:ance)?\\.?\\s*(?:now\\s+)?(?:is\\s+)?(?:now\\s+)?:?\\s*(?=ETB|Birr|Br|[\\d,]+\\.\\d)(?:ETB\\s*|Birr\\s*|Br\\.?\\s*)?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "account": "from your account\\s+([\\dx*]{4,})",
+        "counterparty": "from your account\\s+[\\dx*]{4,}\\s+to\\s+(.{2,60}?)[.,]\\s",
+        "reference": "\\bRef\\.?\\s*No\\.?\\s*(?:is)?\\s*:?\\s*([A-Z0-9]{6,})"
+      },
+      "sample": "Dear HANA GIRMA, you have transferred 2400 ETB from your account 02010XXX00001234 to account 80000001. Ref. No is: 261211000001 Date: 11/12/2026 15:33:10 through ENAT MB. Current Balance 134.02. Thank you for banking with ENAT."
+    },
+    {
+      "id": "enat_en_recharge",
+      "version": 1,
+      "provider": "enat",
+      "providerName": "Enat Bank",
+      "accountKind": "bank",
+      "language": "en",
+      "senders": [
+        "EnatBank",
+        "Enat"
+      ],
+      "match": "\\bMobile recharge of amount\\s+[\\d,.]+\\s*ETB\\s+is done\\b",
+      "type": "debit",
+      "currency": "ETB",
+      "priority": 30,
+      "fields": {
+        "amount": "recharge of amount\\s+(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "counterparty": "\\b(Mobile recharge)\\b",
+        "reference": "Recharge Ref\\s*:\\s*([A-Z0-9]{4,})"
+      },
+      "sample": "Dear customer, Mobile recharge of amount 30.00 ETB is done to a number 911000000, Recharge Ref : 2800001 Date : 11/12/2026 12:07:24"
     },
     {
       "id": "generic_en_auto",
