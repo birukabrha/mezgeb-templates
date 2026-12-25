@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "manifestVersion": 10,
+  "manifestVersion": 11,
   "minAppVersion": "1.0.0",
   "updatedAt": "2026-12-25T00:00:00Z",
   "notes": "Bundled baseline. Message formats are modelled on common Ethiopian bank / mobile-money SMS and MUST be verified against real messages before release.",
@@ -295,7 +295,7 @@
     },
     {
       "id": "cbebirr_en_received",
-      "version": 1,
+      "version": 2,
       "provider": "cbebirr",
       "providerName": "CBE Birr",
       "accountKind": "mobile_money",
@@ -309,11 +309,33 @@
       "priority": 20,
       "fields": {
         "amount": "received\\s+([\\d,]+(?:\\.\\d+)?)\\s*Br\\b",
-        "balance": "account balance is\\s+([\\d,]+(?:\\.\\d+)?)\\s*Br\\b",
-        "counterparty": "\\bfrom\\s+(?:\\+?[\\d*]{6,}\\s*-\\s*)?(.{2,60}?)\\s+on\\s+\\d{1,2}/\\d{1,2}/",
+        "balance": "\\bbalance is\\s+([\\d,]+(?:\\.\\d+)?)\\s*Br\\b",
+        "counterparty": "\\bfrom\\s+(?:\\+?[\\d*]{6,}\\s*-\\s*)?(.{2,60}?)(?:\\s*-\\s*Account Number\\s+[\\dxX*+]+)?\\s+on\\s+\\d{1,2}/\\d{1,2}/",
         "reference": "\\bTxn ID\\s*:?\\s*([A-Z0-9]{6,})"
       },
       "sample": "Dear Abebe, you received 100.00Br. from 0900000000 - Hana Girma Alemu on 23/12/26 14:01,Txn ID DLN00AAA3CC.Your CBE Birr account balance is 111.16Br. Thank you! For invoice https://cbepay1.cbe.com.et/aureceipt?TID=DLN00AAA3CC&PH=251900000000"
+    },
+    {
+      "id": "cbebirr_en_transferred",
+      "version": 1,
+      "provider": "cbebirr",
+      "providerName": "CBE Birr",
+      "accountKind": "mobile_money",
+      "language": "en",
+      "senders": [
+        "CBEBirr"
+      ],
+      "match": "you have successfully transferred\\s+[\\d,]+(?:\\.\\d+)?\\s*Br\\.?\\s+to\\b(?=[\\s\\S]*\\bCBE\\s?Birr\\b)",
+      "type": "debit",
+      "currency": "ETB",
+      "priority": 20,
+      "fields": {
+        "amount": "successfully transferred\\s+([\\d,]+(?:\\.\\d+)?)\\s*Br\\b",
+        "balance": "\\bbalance is\\s+([\\d,]+(?:\\.\\d+)?)\\s*Br\\b",
+        "counterparty": "\\bto\\s+(?:[\\dxX*]{6,}\\s*-\\s*)?(.{2,60}?)\\s+on\\s+\\d{1,2}[/-]\\d{1,2}[/-]",
+        "reference": "\\bTxn ID\\s*:?\\s*([A-Z0-9]{6,})"
+      },
+      "sample": "Dear Abebe, you have successfully transferred 1,250.00Br. to 1000000000000-ABC TRADING ONE MEMBER PLC on 25-12-2026 21:07:13.Txn ID DLP00AAA4DD,FT26360AAAA1.Your CBEBirr account balance is 3,480.50Br.Thank You for Choosing CBE Birr ! For your feedback please click the link https://example.com/f For invoice https://cbepay1.cbe.com.et/aureceipt?TID=DLP00AAA4DD&PH=0900000000"
     },
     {
       "id": "telebirr_en_sent",
