@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "manifestVersion": 8,
+  "manifestVersion": 9,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-24T00:00:00Z",
+  "updatedAt": "2026-12-25T00:00:00Z",
   "notes": "Bundled baseline. Message formats are modelled on common Ethiopian bank / mobile-money SMS and MUST be verified against real messages before release.",
   "templates": [
     {
@@ -986,6 +986,51 @@
         "reference": "Transaction number\\s+(?:is\\s+)?([A-Z0-9]{6,})"
       },
       "sample": "Dear Abebe, you have paid 460.00 Birr to 50045 - London Cafe on 15/12/26 at 12:39 PM. Transaction number ULF600AAA3. Transaction Fee 0.00 Birr.Your  M-PESA balance is 643.90 Birr. Get your receipt here: https://m-pesabusiness.safaricom.et/receipt/ULF600AAA3 Get extra 20MB  when you buy 100MB daily bundle via M-PESA for 5 birr. To buy click https://bit.ly/M-PESA-SAFARICOM-ETHIOPIA"
+    },
+    {
+      "id": "mpesa_en_salary",
+      "version": 1,
+      "provider": "mpesa",
+      "providerName": "M-PESA",
+      "accountKind": "mobile_money",
+      "language": "en",
+      "senders": [
+        "M-PESA",
+        "MPESA"
+      ],
+      "match": "you have received (?:a |your )?salary of\\s+[\\d,]+(?:\\.\\d+)?\\s*Birr",
+      "type": "credit",
+      "currency": "ETB",
+      "priority": 20,
+      "fields": {
+        "amount": "salary of\\s+([\\d,]+(?:\\.\\d+)?)\\s*Birr",
+        "balance": "M-PESA\\s+balance\\s+is\\s+([\\d,]+(?:\\.\\d+)?)",
+        "counterparty": "\\bfrom\\s+(.{2,80}?)\\s+(?:[\\d*]{6,}\\s+)?on\\s+\\d{1,2}/\\d{1,2}/",
+        "reference": "Transaction number\\s+(?:is\\s+)?([A-Z0-9]{6,})"
+      },
+      "sample": "Dear Abebe, you have received salary of 12,345.67 Birr from ABC HR STAFF PAYMENTS 9000000 on 25/12/26 at 8:40 AM. Transaction number ULP000AAA4. Your new M-PESA balance is 12,400.67 Birr. Get your receipt here: https://m-pesabusiness.safaricom.et/receipt/ULP000AAA4"
+    },
+    {
+      "id": "mpesa_en_loan_repaid",
+      "version": 1,
+      "provider": "mpesa",
+      "providerName": "M-PESA",
+      "accountKind": "mobile_money",
+      "language": "en",
+      "senders": [
+        "M-PESA",
+        "MPESA"
+      ],
+      "match": "\\bloan of\\s+[\\d,]+(?:\\.\\d+)?\\s*Birr\\b.{0,60}?\\bhas been fully paid",
+      "type": "debit",
+      "currency": "ETB",
+      "priority": 20,
+      "adjustBalance": true,
+      "fields": {
+        "amount": "\\bloan of\\s+([\\d,]+(?:\\.\\d+)?)\\s*Birr",
+        "counterparty": "\\bYour\\s+(.{2,60}?\\s+loan)\\s+of\\b"
+      },
+      "sample": "Well done Abebe! Your Errif loan of 1500.25 Birr with has been fully paid. Your available limit is 4000.00 Birr."
     },
     {
       "id": "dashen_en_amount_first",
