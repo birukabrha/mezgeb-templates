@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "manifestVersion": 9,
+  "manifestVersion": 10,
   "minAppVersion": "1.0.0",
   "updatedAt": "2026-12-25T00:00:00Z",
   "notes": "Bundled baseline. Message formats are modelled on common Ethiopian bank / mobile-money SMS and MUST be verified against real messages before release.",
@@ -1031,6 +1031,28 @@
         "counterparty": "\\bYour\\s+(.{2,60}?\\s+loan)\\s+of\\b"
       },
       "sample": "Well done Abebe! Your Errif loan of 1500.25 Birr with has been fully paid. Your available limit is 4000.00 Birr."
+    },
+    {
+      "id": "mpesa_en_loan_part_repaid",
+      "version": 1,
+      "provider": "mpesa",
+      "providerName": "M-PESA",
+      "accountKind": "mobile_money",
+      "language": "en",
+      "senders": [
+        "M-PESA",
+        "MPESA"
+      ],
+      "match": "\\bloan has been partially paid with\\s+[\\d,]+(?:\\.\\d+)?(?:\\s*Birr)?\\.?\\s+The current loan balance",
+      "type": "debit",
+      "currency": "ETB",
+      "priority": 20,
+      "adjustBalance": true,
+      "fields": {
+        "amount": "\\bpartially paid with\\s+([\\d,]+(?:\\.\\d+)?)",
+        "counterparty": "\\bYour\\s+(.{2,60}?\\s+loan)\\s+has been\\b"
+      },
+      "sample": "Well done Abebe! Your Errif loan has been partially paid with 150.70  Birr. The current loan balance is 2000.30 Birr due on 2026-12-06. Available limit is 999.70 Birr."
     },
     {
       "id": "dashen_en_amount_first",
