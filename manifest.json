@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "manifestVersion": 11,
+  "manifestVersion": 12,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-25T00:00:00Z",
+  "updatedAt": "2026-12-27T00:00:00Z",
   "notes": "Bundled baseline. Message formats are modelled on common Ethiopian bank / mobile-money SMS and MUST be verified against real messages before release.",
   "templates": [
     {
@@ -1075,6 +1075,60 @@
         "counterparty": "\\bYour\\s+(.{2,60}?\\s+loan)\\s+has been\\b"
       },
       "sample": "Well done Abebe! Your Errif loan has been partially paid with 150.70  Birr. The current loan balance is 2000.30 Birr due on 2026-12-06. Available limit is 999.70 Birr."
+    },
+    {
+      "id": "mpesa_am_paid",
+      "version": 1,
+      "provider": "mpesa",
+      "providerName": "M-PESA",
+      "accountKind": "mobile_money",
+      "language": "am",
+      "senders": [
+        "M-PESA",
+        "MPESA"
+      ],
+      "match": "[\\d,.]+\\s*ብር\\s+ለ[\\s\\S]{2,120}?ከፍ(?:ሏል|ለዋል)(?=[\\s\\S]*?M-PESA)",
+      "type": "debit",
+      "currency": "ETB",
+      "priority": 22,
+      "fields": {
+        "amount": "([\\d,]+(?:\\.\\d+)?)\\s*ብር\\s+ለ",
+        "balance": "M-PESA\\s+ቀሪ\\s*[ሂሒ]ሳብ\\s*([\\d,]+(?:\\.\\d+)?)\\s*ብር",
+        "counterparty": "ብር\\s+ለ\\s*(?:\\d+\\s*)?(?:-\\s*)?(.{2,80}?)\\s+በ\\s*\\d{1,2}/\\d{1,2}/",
+        "reference": "የግብይት\\s*ቁጥር\\s*([A-Z0-9]{6,})"
+      },
+      "sample": "ውድ Abebe፣ 460.00 ብር ለ  - Hana Girma Tadesse 21 በ 15/12/26 ላይ 7:39 AM ከፍሏል። የግብይት ቁጥር ULF600AAA5 ነው። የዝውውር ክፍያ 0.00 ብር ነው። የእርስዎ  M-PESA ቀሪ ሂሳብ 1,643.90 ብር ነው። ደረሰኝዎን በዚህ ያግኙ፡ https://m-pesabusiness.safaricom.et/receipt/ULF600AAA5 ።"
+    },
+    {
+      "id": "mpesa_am_sent_bank",
+      "version": 1,
+      "provider": "mpesa",
+      "providerName": "M-PESA",
+      "accountKind": "mobile_money",
+      "language": "am",
+      "senders": [
+        "M-PESA",
+        "MPESA"
+      ],
+      "match": "[\\d,.]+\\s*ብር\\s+ወደ[\\s\\S]{2,80}?ለባንክ\\s*[ሂሒ]ሳብ\\s*ቁጥር[\\s\\S]{5,120}?አስተላልፈዋል(?=[\\s\\S]*?M-PESA)",
+      "type": "debit",
+      "currency": "ETB",
+      "priority": 22,
+      "transferKeywords": [
+        "cbe birr",
+        "telebirr",
+        "commercial bank",
+        "abyssinia",
+        "awash",
+        "dashen"
+      ],
+      "fields": {
+        "amount": "([\\d,]+(?:\\.\\d+)?)\\s*ብር\\s+ወደ",
+        "balance": "M-PESA\\s+ቀሪ\\s*[ሂሒ]ሳብ\\s*([\\d,]+(?:\\.\\d+)?)\\s*ብር",
+        "counterparty": "ለባንክ\\s*[ሂሒ]ሳብ\\s*ቁጥር\\s*[\\dx*]+\\s*-\\s*(.{2,80}?)\\s+በ\\s*\\d{1,2}/\\d{1,2}/",
+        "reference": "መለያ\\s*ቁጥር\\s*([A-Z0-9]{6,})"
+      },
+      "sample": "ውድ Abebe ፣ 90.50 ብር ወደCommercial Bank of Ethiopia ለባንክ ሒሳብ ቁጥር  1000000000000 - HANA GIRMA TADESSE በ 15/12/26 በ 2:39 PM ላይ አስተላልፈዋል። የገንዘብ ዝውውር መለያ ቁጥር ULF600AAA6 ነው ። የአገልግሎት ክፍያ  0.00 ብር ነው ። አሁን ያልዎት የ  M-PESA ቀሪ ሒሳብ 1,553.40 ብር ነው ። ደረሰኝዎን በዚህ ያግኙ፡  https://m-pesabusiness.safaricom.et/receipt/ULF600AAA6 የ M-PESA የሂሳብ ቁጥርዎን ከፋይዳ ጋር ለማስተሳሰር ከታች ያለውን ማስፈንጠሪያ ይጠቀሙ ፡፡  https://m-pesabusiness.safaricom.et/nid/login"
     },
     {
       "id": "dashen_en_amount_first",
