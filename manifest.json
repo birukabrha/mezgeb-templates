@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "manifestVersion": 12,
+  "manifestVersion": 13,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-27T00:00:00Z",
+  "updatedAt": "2026-12-28T00:00:00Z",
   "notes": "Bundled baseline. Message formats are modelled on common Ethiopian bank / mobile-money SMS and MUST be verified against real messages before release.",
   "templates": [
     {
@@ -1098,6 +1098,37 @@
         "reference": "የግብይት\\s*ቁጥር\\s*([A-Z0-9]{6,})"
       },
       "sample": "ውድ Abebe፣ 460.00 ብር ለ  - Hana Girma Tadesse 21 በ 15/12/26 ላይ 7:39 AM ከፍሏል። የግብይት ቁጥር ULF600AAA5 ነው። የዝውውር ክፍያ 0.00 ብር ነው። የእርስዎ  M-PESA ቀሪ ሂሳብ 1,643.90 ብር ነው። ደረሰኝዎን በዚህ ያግኙ፡ https://m-pesabusiness.safaricom.et/receipt/ULF600AAA5 ።"
+    },
+    {
+      "id": "mpesa_am_sent",
+      "version": 1,
+      "provider": "mpesa",
+      "providerName": "M-PESA",
+      "accountKind": "mobile_money",
+      "language": "am",
+      "senders": [
+        "M-PESA",
+        "MPESA"
+      ],
+      "match": "[\\d,.]+\\s*ብር\\s+ለ[\\s\\S]{2,120}?ልከዋል(?=[\\s\\S]*?M-PESA)",
+      "type": "debit",
+      "currency": "ETB",
+      "priority": 22,
+      "transferKeywords": [
+        "cbe birr",
+        "telebirr",
+        "commercial bank",
+        "abyssinia",
+        "awash",
+        "dashen"
+      ],
+      "fields": {
+        "amount": "([\\d,]+(?:\\.\\d+)?)\\s*ብር\\s+ለ",
+        "balance": "M-PESA\\s+ቀሪ\\s*[ሂሒ]ሳብ\\s*([\\d,]+(?:\\.\\d+)?)\\s*ብር",
+        "counterparty": "ብር\\s+ለ\\s*(.{2,80}?)\\s+(?:[\\d*]{6,}\\s+)?በ\\s*\\d{1,2}/\\d{1,2}/",
+        "reference": "መለያ\\s*ቁጥር\\s*([A-Z0-9]{6,})"
+      },
+      "sample": "ውድ Abebe፣ 1,250.00 ብር ለHana Girma Tadesse 251700***000 በ 15/12/26 በ6:56 AM ላይ ልከዋል። የገንዘብ ዝውውር መለያ ቁጥር ULF600AAA7 ነው። የአገልግሎት ክፍያ 0.00 ብር ነው። አሁን ያልዎት የM-PESA ቀሪ ሒሳብ 5,462.50 ብር ነው። ደረሰኝዎን በዚህ ያግኙ፡ https://m-pesabusiness.safaricom.et/receipt/ULF600AAA7። የ M-PESA የሂሳብ ቁጥርዎን ከፋይዳ ጋር ለማስተሳሰር ከታች ያለውን ማስፈንጠሪያ ይጠቀሙ ፡፡  https://m-pesabusiness.safaricom.et/nid/login"
     },
     {
       "id": "mpesa_am_sent_bank",
