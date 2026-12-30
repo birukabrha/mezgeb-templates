@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "manifestVersion": 13,
+  "manifestVersion": 14,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-28T00:00:00Z",
+  "updatedAt": "2026-12-30T00:00:00Z",
   "notes": "Bundled baseline. Message formats are modelled on common Ethiopian bank / mobile-money SMS and MUST be verified against real messages before release.",
   "templates": [
     {
@@ -141,6 +141,34 @@
         "reference": "mbreciept\\.cbe\\.com\\.et/([A-Za-z0-9-]{8,})"
       },
       "sample": "Dear Abebe Kebede A debit transaction of ETB 900.0. has occurred on your account 1********6789. Service charge of ETB 10.00 and VAT(15%) of ETB1.50 and Disaster Recovery(5%) of 0.50 with total of ETB912.00 .Your current balance is ETB3,043.45. Thanks for Banking with CBE. https://mbreciept.cbe.com.et/v2-QrStUvWx9012  for feedback: https://forms.gle/example"
+    },
+    {
+      "id": "cbe_en_payment",
+      "version": 1,
+      "provider": "cbe",
+      "providerName": "CBE",
+      "accountKind": "bank",
+      "language": "en",
+      "senders": [
+        "CBE"
+      ],
+      "match": "you made a payment of\\s+(?:ETB|Birr)\\s*[\\d,.]+\\s+from account",
+      "type": "debit",
+      "currency": "ETB",
+      "priority": 22,
+      "transferKeywords": [
+        "telebirr",
+        "own account",
+        "cbe birr"
+      ],
+      "fields": {
+        "amount": "(?:\\btotal of|made a payment of(?![\\s\\S]*\\btotal of))\\s+(?:ETB|Birr|Br\\.?)\\s*([\\d,]+(?:\\.\\d+)?)",
+        "balance": "current balance is\\s+(?:ETB|Birr|Br\\.?)\\s*([\\d,]+(?:\\.\\d+)?)",
+        "account": "from account\\s+([\\d*xX]{4,})",
+        "counterparty": "from account\\s+[\\d*xX]{4,}\\s[\\s\\S]{0,60}?\\bto\\s+(.{2,60}?)\\.(?:\\s|$)",
+        "reference": "mbreciept\\.cbe\\.com\\.et/([A-Za-z0-9-]{8,})"
+      },
+      "sample": "Dear Abebe Kebede You made a payment of ETB5,000.00 from account 1****6789 via a third-party service to Passport Payment. Service Charge of ETB1.00, ICS Disaster Fund contribution of ETB200.00, VAT (15%) of ETB0.15 and Disaster Recovery (5%) of ETB0.05 with total of ETB 5201.20. Your current balance is ETB 12,345.67. Thank you for banking with CBE. https://mbreciept.cbe.com.et/v2-StUvWxYz3456 for feedback: https://forms.gle/example"
     },
     {
       "id": "cbe_en_transferred_to",
