@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "manifestVersion": 14,
+  "manifestVersion": 15,
   "minAppVersion": "1.0.0",
   "updatedAt": "2026-12-30T00:00:00Z",
   "notes": "Bundled baseline. Message formats are modelled on common Ethiopian bank / mobile-money SMS and MUST be verified against real messages before release.",
@@ -500,7 +500,7 @@
     },
     {
       "id": "telebirr_en_merchant",
-      "version": 1,
+      "version": 2,
       "provider": "telebirr",
       "providerName": "telebirr",
       "accountKind": "mobile_money",
@@ -509,14 +509,14 @@
         "telebirr",
         "127"
       ],
-      "match": "you have paid\\s+ETB\\s*[\\d,.]+\\s+for\\s+.{2,60}?\\s+to\\s+\\d+\\s*-",
+      "match": "you have paid\\s+ETB\\s*[\\d,.]+\\s+for\\s+.{2,60}?\\s+(?:to|from)\\s+\\d+\\s*-",
       "type": "debit",
       "currency": "ETB",
       "priority": 25,
       "fields": {
         "amount": "paid\\s+ETB\\s*([\\d,]+(?:\\.\\d+)?)",
         "balance": "balance is\\s+ETB\\s*([\\d,]+(?:\\.\\d+)?)",
-        "counterparty": "\\bto\\s+\\d+\\s*-\\s*(.{2,80}?)\\s+on\\s+\\d",
+        "counterparty": "\\b(?:to|from)\\s+\\d+\\s*-\\s*(.{2,80}?)\\s+on\\s+\\d",
         "reference": "transaction number is\\s+([A-Z0-9]{6,})"
       },
       "sample": "Dear Abebe\n You have paid ETB 253.81 for transport service to 500001 - SAMPLE MOBILITY SHARE COMPANY\non 13/12/2026 18:45:33.\nYour transaction number is  DLD0AAA6FF. Your current balance is ETB 914.58.To download your payment information please click this link: https://transactioninfo.ethiotelecom.et/receipt/DLD0AAA6FF\nThank you for using telebirr\nEthio telecom"
