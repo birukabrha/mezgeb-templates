@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "manifestVersion": 15,
+  "manifestVersion": 16,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-30T00:00:00Z",
+  "updatedAt": "2026-12-31T00:00:00Z",
   "notes": "Bundled baseline. Message formats are modelled on common Ethiopian bank / mobile-money SMS and MUST be verified against real messages before release.",
   "templates": [
     {
@@ -1341,6 +1341,35 @@
         "reference": "\\brt/([A-Z0-9]{6,})"
       },
       "sample": "Birr 2,000.00 ATM cash withdrawal has been made from A/c No. 1031xxxxxx2018 on 12-Dec-2026 . The A/c Available Bal. is Birr 5,400.25 https://share.zemenbank.com/rt/ETTB26346000001/pdf"
+    },
+    {
+      "id": "wegagen_en_made",
+      "version": 1,
+      "provider": "wegagen",
+      "providerName": "Wegagen Bank",
+      "accountKind": "bank",
+      "language": "en",
+      "senders": [
+        "WegagenBank",
+        "Wegagen"
+      ],
+      "match": "\\bA\\s+(?:Withdrawal|Deposit)\\s+of\\s+(?:ETB|Birr)\\s*[\\d,.]+\\s+has been made\\s+(?:from|to)\\s+your account",
+      "type": "auto",
+      "debitKeywords": [
+        "withdrawal of"
+      ],
+      "creditKeywords": [
+        "deposit of"
+      ],
+      "currency": "ETB",
+      "priority": 20,
+      "fields": {
+        "amount": "(?:Withdrawal|Deposit)\\s+of\\s+(?:ETB|Birr)\\s*(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "balance": "current balance is\\s+(?:ETB|Birr)\\s*(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)",
+        "account": "your account number\\s+([\\d*]{4,})",
+        "reference": "[?&]id=([A-Z0-9]{20,})"
+      },
+      "sample": "Dear ABEBE,\nA Withdrawal of ETB 1,500 has been made from your account number 0*****12345678 on 12 Dec, 2026 at 06:36 AM. Your current balance is ETB 8,250.40.\nThank you for choosing Wegagen Bank.\nFor more information, contact our customer support toll free number 866.\nhttps://transinfo.wegagenbanksc.com.et:8183/?id=201ABCD2634600010000ABCD"
     },
     {
       "id": "wegagen_en_transfer",
